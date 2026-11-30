@@ -22,4 +22,5 @@
     <string name="openConversationList">Open Conversation List</string>
     <string name="newConversation">New Conversation</string>
     <string name="send">Send</string>
+    <string name="new">New</string>
 </resources>
