@@ -20,14 +20,11 @@ import com.zhchmmx.welearn.ui.viewmodel.UserViewModel
 @DevelopmentEntryPoint
 fun App() {
     MaterialTheme {
-        val backstack = remember { mutableStateListOf<NavKey>(Main) }
+        val backstack = remember { mutableStateListOf<NavKey>(Login) }
         val userViewModel = viewModel { UserViewModel() }
         val user by userViewModel.user.collectAsStateWithLifecycle()
         LaunchedEffect(user != null) {
-            if (user == null) {
-                backstack.add(Login)
-            }
-            else if (user != null) {
+            if (user != null) {
                 backstack.removeLastOrNull()
                 if (backstack.isEmpty()) {
                     backstack.add(Main)
