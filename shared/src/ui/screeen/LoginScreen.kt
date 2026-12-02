@@ -24,6 +24,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -60,6 +61,11 @@ fun LoginScreen(
     userViewModel: UserViewModel
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(Unit) {
+        userViewModel.errors.collect {
+            snackbarHostState.showSnackbar(it)
+        }
+    }
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -88,15 +94,7 @@ private fun LoginContent(
     val passwordFocusRequester = remember { FocusRequester() }
     val isLoading: Boolean by userViewModel.isLoading.collectAsStateWithLifecycle()
     val submit = {
-        userViewModel.viewModelScope.launch {
-            try {
-                userViewModel.login(emailState.text.toString(), passwordState.text.toString())
-            } catch (e: ClientRequestException) {
-                val message = e.response.body<AppwriteError>()
-                snackbarHostState.showSnackbar(message.message)
-
-            }
-        }
+        userViewModel.login(emailState.text.toString(), passwordState.text.toString())
     }
 
     Box(
