@@ -1,6 +1,7 @@
 package com.zhchmmx.welearn.ui.screeen
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -15,6 +16,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
@@ -26,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zhchmmx.welearn.resources.Res
@@ -98,8 +101,44 @@ fun DocumentsScreenContent(
             items = viewModel.state.documents,
             key = { it.id }
         ) { document ->
-            Card { Text(document.title) }
+            DocumentCard(title = document.title,
+                lastOpenedAt = document.lastOpenedAt)
         }
 
     }
+}
+
+@Composable
+fun DocumentCard(
+    modifier: Modifier = Modifier,
+    title: String,
+    lastOpenedAt: String
+) {
+    Card(
+        modifier = modifier
+            .fillMaxSize(),
+    ) {
+        Column(
+            modifier = modifier.padding(8.dp),
+        ) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleLarge
+            )
+            Text(lastOpenedAt,
+                style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+}
+
+@Composable
+@Preview(
+    heightDp = 100,
+    widthDp = 200
+)
+fun DocumentCardPreview() {
+    DocumentCard(
+        title = "Title",
+        lastOpenedAt = "2026-10-01 12:30"
+    )
 }
